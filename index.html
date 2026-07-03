@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>נסיך הסביח 🍆</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="hud" class="hidden">
+  <div class="hud-item" id="hud-day">יום 1</div>
+  <div class="hud-item" id="hud-chapter">פרק 1</div>
+  <div class="hud-item money" id="hud-money">₪0</div>
+  <div class="hud-item" id="hud-rep">⭐ 50</div>
+  <button id="btn-rels" class="hud-btn">❤️ קשרים</button>
+</header>
+
+<main id="game">
+
+  <!-- מסך פתיחה -->
+  <section id="screen-title" class="screen">
+    <div class="title-art">🍆🫓🥚</div>
+    <h1 class="game-title">נסיך הסביח</h1>
+    <p class="tagline">״חייך נסיך ואל תגיד איכס״</p>
+    <p class="subtitle">דוכן פינתי אחד בתל אביב. שבעה לקוחות. אינסוף חומוס.</p>
+    <div class="title-buttons">
+      <button id="btn-new" class="btn btn-big">משחק חדש</button>
+      <button id="btn-continue" class="btn btn-big btn-secondary hidden">המשך משחק</button>
+    </div>
+    <p class="howto">מקשיבים ללקוח ← בוחרים תשובה ← מרכיבים את הסביח לפי ההזמנה, מהר ובלי טעויות ← בונים קשרים ומוניטין לאורך 9 ימים.</p>
+  </section>
+
+  <!-- כרטיס פרק -->
+  <section id="screen-story" class="screen hidden">
+    <div class="story-card">
+      <div class="story-num" id="story-num"></div>
+      <h2 id="story-title"></h2>
+      <p id="story-text"></p>
+      <button id="btn-story-go" class="btn btn-big">לפתוח את הדוכן ←</button>
+    </div>
+  </section>
+
+  <!-- דיאלוג עם לקוח -->
+  <section id="screen-dialogue" class="screen hidden">
+    <div class="customer-card">
+      <div class="cust-emoji" id="cust-emoji"></div>
+      <div class="cust-info">
+        <div class="cust-name" id="cust-name"></div>
+        <div class="cust-title" id="cust-title"></div>
+        <div class="cust-tier" id="cust-tier"></div>
+      </div>
+    </div>
+    <div class="speech" id="dlg-text"></div>
+    <div class="choices" id="dlg-choices"></div>
+  </section>
+
+  <!-- מיני-משחק הכנה -->
+  <section id="screen-prep" class="screen hidden">
+    <div class="prep-top">
+      <div class="timer"><div class="timer-fill" id="timer-fill"></div></div>
+      <div class="mistakes" id="mistakes"></div>
+    </div>
+    <div class="prep-body">
+      <div class="ticket" id="ticket">
+        <div class="ticket-head">📋 ההזמנה</div>
+        <div class="ticket-note" id="ticket-note"></div>
+        <ol class="ticket-list" id="ticket-list"></ol>
+      </div>
+      <div class="pita-zone">
+        <div class="pita" id="pita">
+          <div class="pita-base">🫓 פיתה</div>
+        </div>
+      </div>
+    </div>
+    <div class="ing-grid" id="ing-grid"></div>
+  </section>
+
+  <!-- תגובת לקוח -->
+  <section id="screen-reaction" class="screen hidden">
+    <div class="quality-badge" id="quality-badge"></div>
+    <div class="customer-card">
+      <div class="cust-emoji" id="react-emoji"></div>
+      <div class="cust-info"><div class="cust-name" id="react-name"></div></div>
+    </div>
+    <div class="speech" id="react-text"></div>
+    <div class="reward-line" id="reward-line"></div>
+    <button id="btn-next-cust" class="btn btn-big"></button>
+  </section>
+
+  <!-- סוד לקוח -->
+  <section id="screen-secret" class="screen hidden">
+    <div class="secret-card">
+      <div class="secret-glow">✨</div>
+      <h2 id="secret-title"></h2>
+      <p id="secret-text"></p>
+      <button id="btn-secret-ok" class="btn btn-big">💛 להמשיך</button>
+    </div>
+  </section>
+
+  <!-- סיכום יום -->
+  <section id="screen-summary" class="screen hidden">
+    <h2 id="summary-title"></h2>
+    <div class="summary-stats" id="summary-stats"></div>
+    <button id="btn-next-day" class="btn btn-big"></button>
+  </section>
+
+  <!-- סיומת -->
+  <section id="screen-ending" class="screen hidden">
+    <div class="story-card ending-card">
+      <div class="ending-emoji" id="ending-emoji"></div>
+      <h2 id="ending-title"></h2>
+      <p id="ending-text"></p>
+      <div class="summary-stats" id="ending-stats"></div>
+      <button id="btn-restart" class="btn btn-big">משחק חדש 🔄</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- חלון קשרים -->
+<div id="modal-rels" class="modal hidden">
+  <div class="modal-box">
+    <h2>❤️ הקשרים שלך</h2>
+    <div id="rels-list"></div>
+    <button id="btn-rels-close" class="btn">סגור</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
